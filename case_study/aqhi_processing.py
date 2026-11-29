@@ -30,7 +30,7 @@ def clean_aqhi_value(raw, dash_policy=DASH_POLICY):
     Empty -> 0.0 (assignment rule).  '-'/'-*' -> per DASH_POLICY.
     """
     s = str(raw).strip()
-    if s == "":
+    if pd.isna(raw) or s == "":  # read_csv turns empty cells into NaN -> fill 0
         return 0.0  # assignment rule: missing values fill with zero
     core = s.replace("*", "").replace("+", "").strip()
     if core == "":

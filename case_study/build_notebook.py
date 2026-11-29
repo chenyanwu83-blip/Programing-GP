@@ -103,8 +103,8 @@ humidity_annual""")
 code("""# 6. AQHI: read 12 monthly files, clean, keep the Daily Max rows
 def clean_aqhi_value(raw, dash_policy=DASH_POLICY):
     s = str(raw).strip()
-    if s == "":
-        return 0.0                                  # missing -> 0 (assignment rule)
+    if pd.isna(raw) or s == "":
+        return 0.0              # missing -> 0 (read_csv empty cells come in as NaN)
     core = s.replace("*", "").replace("+", "").strip()
     if core == "":
         return 0.0                                  # decoration only -> empty -> 0

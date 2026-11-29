@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_dde1590a7cce1281b6a6b4797b864ac6 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_dde1590a7cce1281b6a6b4797b864ac6" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_dde1590a7cce1281b6a6b4797b864ac6 = L.map(
+                "map_dde1590a7cce1281b6a6b4797b864ac6",
+                {
+                    center: [22.32, 114.17],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 10,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_1131ef382470aa2945b46927017aaef2 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_1131ef382470aa2945b46927017aaef2.addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var marker_a9620359189d98eaafbdbbcfde2fdc8f = L.marker(
+                [22.26114, 113.94608],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_a969f5f31347a4daa248b4352f67e5a7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_09294248f8fb049ad14374061d36749b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c3654bf9e188f7ea011862d1eb233aa0 = $(`<div id="html_c3654bf9e188f7ea011862d1eb233aa0" style="width: 100.0%; height: 100.0%;">Islands Annual Average Relative Humidity: 89.57534246575342</div>`)[0];
+                popup_09294248f8fb049ad14374061d36749b.setContent(html_c3654bf9e188f7ea011862d1eb233aa0);
+            
+        
+
+        marker_a9620359189d98eaafbdbbcfde2fdc8f.bindPopup(popup_09294248f8fb049ad14374061d36749b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_a9620359189d98eaafbdbbcfde2fdc8f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a9620359189d98eaafbdbbcfde2fdc8f.setIcon(icon_a969f5f31347a4daa248b4352f67e5a7);
+            
+    
+            var marker_d45c0c042e98f4183517e7d3eaa567fc = L.marker(
+                [22.35488, 114.08401],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_86d856d02a684a36100ebac252baa5fb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_74402fdf5c3a01a00458c3c3050189bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1334df8f3467e7fcb7184098fd02879d = $(`<div id="html_1334df8f3467e7fcb7184098fd02879d" style="width: 100.0%; height: 100.0%;">Kwai Tsing Annual Average Relative Humidity: 89.67945205479452</div>`)[0];
+                popup_74402fdf5c3a01a00458c3c3050189bc.setContent(html_1334df8f3467e7fcb7184098fd02879d);
+            
+        
+
+        marker_d45c0c042e98f4183517e7d3eaa567fc.bindPopup(popup_74402fdf5c3a01a00458c3c3050189bc)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d45c0c042e98f4183517e7d3eaa567fc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d45c0c042e98f4183517e7d3eaa567fc.setIcon(icon_86d856d02a684a36100ebac252baa5fb);
+            
+    
+            var marker_8ba478cd289710f85b47812f132dc998 = L.marker(
+                [22.49471, 114.13812],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_622a4a303f34d9c3280fb826ca014e70 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_67cb9364c9b8b3be8c034982983974d9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_afe175cbf782cd4d548a071d32bfcae3 = $(`<div id="html_afe175cbf782cd4d548a071d32bfcae3" style="width: 100.0%; height: 100.0%;">North Annual Average Relative Humidity: 93.75342465753425</div>`)[0];
+                popup_67cb9364c9b8b3be8c034982983974d9.setContent(html_afe175cbf782cd4d548a071d32bfcae3);
+            
+        
+
+        marker_8ba478cd289710f85b47812f132dc998.bindPopup(popup_67cb9364c9b8b3be8c034982983974d9)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_8ba478cd289710f85b47812f132dc998.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8ba478cd289710f85b47812f132dc998.setIcon(icon_622a4a303f34d9c3280fb826ca014e70);
+            
+    
+            var marker_77586e0bea212de1b9ad0f53bec44f99 = L.marker(
+                [22.38143, 114.27052],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_8c2ae920f4bff064a16729e8dda77a7e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ae3c8f4d63520d90fe67ef57422bb9ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ffa8b409e06d1c863ffbf2cb2deca1c3 = $(`<div id="html_ffa8b409e06d1c863ffbf2cb2deca1c3" style="width: 100.0%; height: 100.0%;">Sai Kung Annual Average Relative Humidity: 90.3013698630137</div>`)[0];
+                popup_ae3c8f4d63520d90fe67ef57422bb9ca.setContent(html_ffa8b409e06d1c863ffbf2cb2deca1c3);
+            
+        
+
+        marker_77586e0bea212de1b9ad0f53bec44f99.bindPopup(popup_ae3c8f4d63520d90fe67ef57422bb9ca)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_77586e0bea212de1b9ad0f53bec44f99.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_77586e0bea212de1b9ad0f53bec44f99.setIcon(icon_8c2ae920f4bff064a16729e8dda77a7e);
+            
+    
+            var marker_f22ad980d399ec546081bf34d024bd6c = L.marker(
+                [22.38715, 114.19534],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_36b0e4907a396ddef5fa697052af1f9c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_49c1f991cd6742f3950db39981bee206 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f14df4ba065cf43aeb7240c72e665833 = $(`<div id="html_f14df4ba065cf43aeb7240c72e665833" style="width: 100.0%; height: 100.0%;">Sha Tin Annual Average Relative Humidity: 93.2904109589041</div>`)[0];
+                popup_49c1f991cd6742f3950db39981bee206.setContent(html_f14df4ba065cf43aeb7240c72e665833);
+            
+        
+
+        marker_f22ad980d399ec546081bf34d024bd6c.bindPopup(popup_49c1f991cd6742f3950db39981bee206)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_f22ad980d399ec546081bf34d024bd6c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f22ad980d399ec546081bf34d024bd6c.setIcon(icon_36b0e4907a396ddef5fa697052af1f9c);
+            
+    
+            var marker_aab3874cd659ea267e10fb3f779144dc = L.marker(
+                [22.45085, 114.16422],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_0955a27295eefc40d20913a3a91f0b80 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0d2a3bc8b00328c19ae3596613b8824f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19a9000cd1976e38d35fb34a7ddb34d8 = $(`<div id="html_19a9000cd1976e38d35fb34a7ddb34d8" style="width: 100.0%; height: 100.0%;">Tai Po Annual Average Relative Humidity: 93.75342465753425</div>`)[0];
+                popup_0d2a3bc8b00328c19ae3596613b8824f.setContent(html_19a9000cd1976e38d35fb34a7ddb34d8);
+            
+        
+
+        marker_aab3874cd659ea267e10fb3f779144dc.bindPopup(popup_0d2a3bc8b00328c19ae3596613b8824f)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_aab3874cd659ea267e10fb3f779144dc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_aab3874cd659ea267e10fb3f779144dc.setIcon(icon_0955a27295eefc40d20913a3a91f0b80);
+            
+    
+            var marker_43d3a35f83011efc3c4888d542e10e88 = L.marker(
+                [22.36281, 114.12907],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_3b3c5347d93f9464f6481f6881557a63 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_abe3d88d4ba830739c1c6db7bae8b09b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_72687d14e5eebd9ef095492d970547ca = $(`<div id="html_72687d14e5eebd9ef095492d970547ca" style="width: 100.0%; height: 100.0%;">Tsuen Wan Annual Average Relative Humidity: 92.68767123287671</div>`)[0];
+                popup_abe3d88d4ba830739c1c6db7bae8b09b.setContent(html_72687d14e5eebd9ef095492d970547ca);
+            
+        
+
+        marker_43d3a35f83011efc3c4888d542e10e88.bindPopup(popup_abe3d88d4ba830739c1c6db7bae8b09b)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_43d3a35f83011efc3c4888d542e10e88.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_43d3a35f83011efc3c4888d542e10e88.setIcon(icon_3b3c5347d93f9464f6481f6881557a63);
+            
+    
+            var marker_1f7b7b8c7ab44a6559a9bcc58c592e57 = L.marker(
+                [22.39163, 113.977089],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_b1c6fd1c0c2ca3a6163fa5e64e28f97d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_270fbd18908e133aa27d15fbb5a0f5b1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_608f378e92d3dd42bc52e49a7dee247c = $(`<div id="html_608f378e92d3dd42bc52e49a7dee247c" style="width: 100.0%; height: 100.0%;">Tuen Mun Annual Average Relative Humidity: 88.8986301369863</div>`)[0];
+                popup_270fbd18908e133aa27d15fbb5a0f5b1.setContent(html_608f378e92d3dd42bc52e49a7dee247c);
+            
+        
+
+        marker_1f7b7b8c7ab44a6559a9bcc58c592e57.bindPopup(popup_270fbd18908e133aa27d15fbb5a0f5b1)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_1f7b7b8c7ab44a6559a9bcc58c592e57.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1f7b7b8c7ab44a6559a9bcc58c592e57.setIcon(icon_b1c6fd1c0c2ca3a6163fa5e64e28f97d);
+            
+    
+            var marker_f4592d206b4f7c2ebfaf943638d6c971 = L.marker(
+                [22.44559, 114.02218],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_1db971a2d9f0e2b49a22d39546d23fa3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_26b7abe95dfec78bbc7e97784a465a2c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ff239257cbb83e1740a03ae3f206ca60 = $(`<div id="html_ff239257cbb83e1740a03ae3f206ca60" style="width: 100.0%; height: 100.0%;">Yuen Long Annual Average Relative Humidity: 90.08493150684932</div>`)[0];
+                popup_26b7abe95dfec78bbc7e97784a465a2c.setContent(html_ff239257cbb83e1740a03ae3f206ca60);
+            
+        
+
+        marker_f4592d206b4f7c2ebfaf943638d6c971.bindPopup(popup_26b7abe95dfec78bbc7e97784a465a2c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_f4592d206b4f7c2ebfaf943638d6c971.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_f4592d206b4f7c2ebfaf943638d6c971.setIcon(icon_1db971a2d9f0e2b49a22d39546d23fa3);
+            
+    
+            var marker_d767d08291bc4e957f8a7ffe50493e61 = L.marker(
+                [22.3282, 114.19155],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_023f9586403f3b40154b5e6a2046c736 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_79b94a2dea41327cf7a139ab88ee07c8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8b5045e68d650d2e17952e9287175e0b = $(`<div id="html_8b5045e68d650d2e17952e9287175e0b" style="width: 100.0%; height: 100.0%;">Kowloon City Annual Average Relative Humidity: 90.53150684931506</div>`)[0];
+                popup_79b94a2dea41327cf7a139ab88ee07c8.setContent(html_8b5045e68d650d2e17952e9287175e0b);
+            
+        
+
+        marker_d767d08291bc4e957f8a7ffe50493e61.bindPopup(popup_79b94a2dea41327cf7a139ab88ee07c8)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_d767d08291bc4e957f8a7ffe50493e61.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_d767d08291bc4e957f8a7ffe50493e61.setIcon(icon_023f9586403f3b40154b5e6a2046c736);
+            
+    
+            var marker_a7d23f8cda6b40d284e0b95dd7a337ed = L.marker(
+                [22.31326, 114.22581],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_8eeb93f2dae7e307176e3244498ac4dc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_83bc453f924427358017efb5a7ae9655 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_220b9edd201d66d7a277b71f969306df = $(`<div id="html_220b9edd201d66d7a277b71f969306df" style="width: 100.0%; height: 100.0%;">Kwun Tong Annual Average Relative Humidity: 90.53150684931506</div>`)[0];
+                popup_83bc453f924427358017efb5a7ae9655.setContent(html_220b9edd201d66d7a277b71f969306df);
+            
+        
+
+        marker_a7d23f8cda6b40d284e0b95dd7a337ed.bindPopup(popup_83bc453f924427358017efb5a7ae9655)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_a7d23f8cda6b40d284e0b95dd7a337ed.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a7d23f8cda6b40d284e0b95dd7a337ed.setIcon(icon_8eeb93f2dae7e307176e3244498ac4dc);
+            
+    
+            var marker_2524545a7447e28a97e397c0d64d2668 = L.marker(
+                [22.33074, 114.1622],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_61ec834bbd97d117e58e24694f9a5f3b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_70d43d9ab8492ad852083f1f58e70991 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_66be38f31d398d2fe36578ba480e56cf = $(`<div id="html_66be38f31d398d2fe36578ba480e56cf" style="width: 100.0%; height: 100.0%;">Sham Shui Po Annual Average Relative Humidity: 90.53150684931506</div>`)[0];
+                popup_70d43d9ab8492ad852083f1f58e70991.setContent(html_66be38f31d398d2fe36578ba480e56cf);
+            
+        
+
+        marker_2524545a7447e28a97e397c0d64d2668.bindPopup(popup_70d43d9ab8492ad852083f1f58e70991)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_2524545a7447e28a97e397c0d64d2668.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_2524545a7447e28a97e397c0d64d2668.setIcon(icon_61ec834bbd97d117e58e24694f9a5f3b);
+            
+    
+            var marker_c2b01a18212b07e6e24599f040107705 = L.marker(
+                [22.33353, 114.19686],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_cab7d61a79665826b485f8d0fefed98d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0725e758aef552c3000a44abfec9a361 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_57302c83ac6698de3353e3e2071aacc3 = $(`<div id="html_57302c83ac6698de3353e3e2071aacc3" style="width: 100.0%; height: 100.0%;">Wong Tai Sin Annual Average Relative Humidity: 90.53150684931506</div>`)[0];
+                popup_0725e758aef552c3000a44abfec9a361.setContent(html_57302c83ac6698de3353e3e2071aacc3);
+            
+        
+
+        marker_c2b01a18212b07e6e24599f040107705.bindPopup(popup_0725e758aef552c3000a44abfec9a361)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_c2b01a18212b07e6e24599f040107705.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_c2b01a18212b07e6e24599f040107705.setIcon(icon_cab7d61a79665826b485f8d0fefed98d);
+            
+    
+            var marker_14c1ea59f032c6ea4c96bb7aae7091ad = L.marker(
+                [22.32138, 114.1726],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_92ebb74d729fc0ca4a4dbcc5e843c89f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ee0511cfe9987f0d09e95fa99c25bbdc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bb8627451d924f45ddddf6fd75f6096d = $(`<div id="html_bb8627451d924f45ddddf6fd75f6096d" style="width: 100.0%; height: 100.0%;">Yau Tsim Mong Annual Average Relative Humidity: 90.53150684931506</div>`)[0];
+                popup_ee0511cfe9987f0d09e95fa99c25bbdc.setContent(html_bb8627451d924f45ddddf6fd75f6096d);
+            
+        
+
+        marker_14c1ea59f032c6ea4c96bb7aae7091ad.bindPopup(popup_ee0511cfe9987f0d09e95fa99c25bbdc)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_14c1ea59f032c6ea4c96bb7aae7091ad.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_14c1ea59f032c6ea4c96bb7aae7091ad.setIcon(icon_92ebb74d729fc0ca4a4dbcc5e843c89f);
+            
+    
+            var marker_76161a8f2d47fd0a73430841835f74fc = L.marker(
+                [22.28666, 114.15497],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_69cad91a6118e1ca555e6e0d6c7eb8c2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1fcaa6fbb65ec309dc84676206483474 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_72ed89281c55ad27cff6b09cde6bc717 = $(`<div id="html_72ed89281c55ad27cff6b09cde6bc717" style="width: 100.0%; height: 100.0%;">Central and Western Annual Average Relative Humidity: 90.57260273972602</div>`)[0];
+                popup_1fcaa6fbb65ec309dc84676206483474.setContent(html_72ed89281c55ad27cff6b09cde6bc717);
+            
+        
+
+        marker_76161a8f2d47fd0a73430841835f74fc.bindPopup(popup_1fcaa6fbb65ec309dc84676206483474)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_76161a8f2d47fd0a73430841835f74fc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_76161a8f2d47fd0a73430841835f74fc.setIcon(icon_69cad91a6118e1ca555e6e0d6c7eb8c2);
+            
+    
+            var marker_0d14064a955f14ad6cea9ff9c736cf5a = L.marker(
+                [22.28411, 114.22414],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_471ffa7939fdf863b9c363b441b97840 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b30cf50cc2993de336a5b398caa1425e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0d0dd5c6198d3f2970a855bb5a2be347 = $(`<div id="html_0d0dd5c6198d3f2970a855bb5a2be347" style="width: 100.0%; height: 100.0%;">Eastern Annual Average Relative Humidity: 90.53150684931506</div>`)[0];
+                popup_b30cf50cc2993de336a5b398caa1425e.setContent(html_0d0dd5c6198d3f2970a855bb5a2be347);
+            
+        
+
+        marker_0d14064a955f14ad6cea9ff9c736cf5a.bindPopup(popup_b30cf50cc2993de336a5b398caa1425e)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_0d14064a955f14ad6cea9ff9c736cf5a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_0d14064a955f14ad6cea9ff9c736cf5a.setIcon(icon_471ffa7939fdf863b9c363b441b97840);
+            
+    
+            var marker_ffe8eb756476cbd8de399479248ee81e = L.marker(
+                [22.24725, 114.15884],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_e36c90f2807e05ab945a91851df1292a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9a8f7c1504a9b8f2cd493930012af727 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0c95cb97bc620c00642bc7f6d6b8a92f = $(`<div id="html_0c95cb97bc620c00642bc7f6d6b8a92f" style="width: 100.0%; height: 100.0%;">Southern Annual Average Relative Humidity: 90.57534246575342</div>`)[0];
+                popup_9a8f7c1504a9b8f2cd493930012af727.setContent(html_0c95cb97bc620c00642bc7f6d6b8a92f);
+            
+        
+
+        marker_ffe8eb756476cbd8de399479248ee81e.bindPopup(popup_9a8f7c1504a9b8f2cd493930012af727)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_ffe8eb756476cbd8de399479248ee81e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ffe8eb756476cbd8de399479248ee81e.setIcon(icon_e36c90f2807e05ab945a91851df1292a);
+            
+    
+            var marker_196d8e81e23e38e31efbc274ab721657 = L.marker(
+                [22.27968, 114.17168],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_86a75e310636d66dbfc3edd157084333 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0e982eb26d2acc572ca139ce2b04f082 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9f3d28f84299f93c209ab082a79dd773 = $(`<div id="html_9f3d28f84299f93c209ab082a79dd773" style="width: 100.0%; height: 100.0%;">Wan Chai Annual Average Relative Humidity: 90.56986301369864</div>`)[0];
+                popup_0e982eb26d2acc572ca139ce2b04f082.setContent(html_9f3d28f84299f93c209ab082a79dd773);
+            
+        
+
+        marker_196d8e81e23e38e31efbc274ab721657.bindPopup(popup_0e982eb26d2acc572ca139ce2b04f082)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_196d8e81e23e38e31efbc274ab721657.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_196d8e81e23e38e31efbc274ab721657.setIcon(icon_86a75e310636d66dbfc3edd157084333);
+            
+    
+            var marker_ba68744b84a8f040ef03510039e8098f = L.marker(
+                [22.284892, 114.144081],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_f3fc118bf4bb9e6ac60af04ba2b4f43b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d8d88a710b35a0da68cbab0924184865 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ba0a108d00b74a41b39987b97ce3a04 = $(`<div id="html_8ba0a108d00b74a41b39987b97ce3a04" style="width: 100.0%; height: 100.0%;">Central/Western Annual Average AQHI: 4.120547945205479</div>`)[0];
+                popup_d8d88a710b35a0da68cbab0924184865.setContent(html_8ba0a108d00b74a41b39987b97ce3a04);
+            
+        
+
+        marker_ba68744b84a8f040ef03510039e8098f.bindPopup(popup_d8d88a710b35a0da68cbab0924184865)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_ba68744b84a8f040ef03510039e8098f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_ba68744b84a8f040ef03510039e8098f.setIcon(icon_f3fc118bf4bb9e6ac60af04ba2b4f43b);
+            
+    
+            var marker_443ea52b3fab082e30949ad0ff9d49b1 = L.marker(
+                [22.24752, 114.15998],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_3b1455c73dead048870dbfbe98e3a749 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4b0e19b898f9d1f44be5fb2fdd9345c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0fbc0bfb394224b47ace26bedb60c2b4 = $(`<div id="html_0fbc0bfb394224b47ace26bedb60c2b4" style="width: 100.0%; height: 100.0%;">Southern Annual Average AQHI: 4.186301369863013</div>`)[0];
+                popup_4b0e19b898f9d1f44be5fb2fdd9345c5.setContent(html_0fbc0bfb394224b47ace26bedb60c2b4);
+            
+        
+
+        marker_443ea52b3fab082e30949ad0ff9d49b1.bindPopup(popup_4b0e19b898f9d1f44be5fb2fdd9345c5)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_443ea52b3fab082e30949ad0ff9d49b1.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_443ea52b3fab082e30949ad0ff9d49b1.setIcon(icon_3b1455c73dead048870dbfbe98e3a749);
+            
+    
+            var marker_3c128547288e3b37129f49b3b2fc563c = L.marker(
+                [22.28295, 114.2194],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_8913a5a945009b7071490fd60d577a8d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_88adc9d130f73ce03049497158b63b97 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_88c170ab3b34d5cabb0725e924abedd1 = $(`<div id="html_88c170ab3b34d5cabb0725e924abedd1" style="width: 100.0%; height: 100.0%;">Eastern Annual Average AQHI: 4.1945205479452055</div>`)[0];
+                popup_88adc9d130f73ce03049497158b63b97.setContent(html_88c170ab3b34d5cabb0725e924abedd1);
+            
+        
+
+        marker_3c128547288e3b37129f49b3b2fc563c.bindPopup(popup_88adc9d130f73ce03049497158b63b97)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3c128547288e3b37129f49b3b2fc563c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3c128547288e3b37129f49b3b2fc563c.setIcon(icon_8913a5a945009b7071490fd60d577a8d);
+            
+    
+            var marker_7e1596c2635347e9212d2f877f84b8af = L.marker(
+                [22.30981, 114.23151],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_9c6f70d7941419291f6db2c3b92cd46e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_adca7c87a273a3bc6f1f1ff10faa5627 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ff450ecd42d3aadee2d32ea14fb6dbc = $(`<div id="html_7ff450ecd42d3aadee2d32ea14fb6dbc" style="width: 100.0%; height: 100.0%;">Kwun Tong Annual Average AQHI: 4.054794520547945</div>`)[0];
+                popup_adca7c87a273a3bc6f1f1ff10faa5627.setContent(html_7ff450ecd42d3aadee2d32ea14fb6dbc);
+            
+        
+
+        marker_7e1596c2635347e9212d2f877f84b8af.bindPopup(popup_adca7c87a273a3bc6f1f1ff10faa5627)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_7e1596c2635347e9212d2f877f84b8af.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_7e1596c2635347e9212d2f877f84b8af.setIcon(icon_9c6f70d7941419291f6db2c3b92cd46e);
+            
+    
+            var marker_30a37c3405ff9749ab679cfc149f588a = L.marker(
+                [22.33041, 114.15911],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_dbab12d9a6d398bd7c1d84252970d193 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d16fe9ae004925a3fc4b010d61064494 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_06c9294ce8099bad4aa8cf2c0b37a60d = $(`<div id="html_06c9294ce8099bad4aa8cf2c0b37a60d" style="width: 100.0%; height: 100.0%;">Sham Shui Po Annual Average AQHI: 4.095890410958904</div>`)[0];
+                popup_d16fe9ae004925a3fc4b010d61064494.setContent(html_06c9294ce8099bad4aa8cf2c0b37a60d);
+            
+        
+
+        marker_30a37c3405ff9749ab679cfc149f588a.bindPopup(popup_d16fe9ae004925a3fc4b010d61064494)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_30a37c3405ff9749ab679cfc149f588a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_30a37c3405ff9749ab679cfc149f588a.setIcon(icon_dbab12d9a6d398bd7c1d84252970d193);
+            
+    
+            var marker_4d27dffe1524645eafcc80b6ae581d48 = L.marker(
+                [22.35695, 114.12938],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_d0e294ab9a7303d839239ee4fb81f923 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_634807678127e400fe59fba7fe4945cc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_58242835aea5281f93f89d72a7e34d48 = $(`<div id="html_58242835aea5281f93f89d72a7e34d48" style="width: 100.0%; height: 100.0%;">Kwai Chung Annual Average AQHI: 4.06027397260274</div>`)[0];
+                popup_634807678127e400fe59fba7fe4945cc.setContent(html_58242835aea5281f93f89d72a7e34d48);
+            
+        
+
+        marker_4d27dffe1524645eafcc80b6ae581d48.bindPopup(popup_634807678127e400fe59fba7fe4945cc)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_4d27dffe1524645eafcc80b6ae581d48.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4d27dffe1524645eafcc80b6ae581d48.setIcon(icon_d0e294ab9a7303d839239ee4fb81f923);
+            
+    
+            var marker_af41a4c242518e2b8671d1a4531a6e61 = L.marker(
+                [22.37163, 114.11456],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_95722acce30dddbb5c41ecc54813f16a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d3341847a3e7a2b47941d4edffee7ce7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_610048ded1e1eea1a19081787f477ceb = $(`<div id="html_610048ded1e1eea1a19081787f477ceb" style="width: 100.0%; height: 100.0%;">Tsuen Wan Annual Average AQHI: 3.808219178082192</div>`)[0];
+                popup_d3341847a3e7a2b47941d4edffee7ce7.setContent(html_610048ded1e1eea1a19081787f477ceb);
+            
+        
+
+        marker_af41a4c242518e2b8671d1a4531a6e61.bindPopup(popup_d3341847a3e7a2b47941d4edffee7ce7)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_af41a4c242518e2b8671d1a4531a6e61.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_af41a4c242518e2b8671d1a4531a6e61.setIcon(icon_95722acce30dddbb5c41ecc54813f16a);
+            
+    
+            var marker_382e82737c58c9bef429297a31f7b732 = L.marker(
+                [22.31786, 114.2601],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_c0a228e0202d18bc90eb0cf7c54aab4d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8769f2505283c32741600057b58fe121 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d86eef0acb0dd072ed0d942031a125c1 = $(`<div id="html_d86eef0acb0dd072ed0d942031a125c1" style="width: 100.0%; height: 100.0%;">Tseung Kwan O Annual Average AQHI: 4.2</div>`)[0];
+                popup_8769f2505283c32741600057b58fe121.setContent(html_d86eef0acb0dd072ed0d942031a125c1);
+            
+        
+
+        marker_382e82737c58c9bef429297a31f7b732.bindPopup(popup_8769f2505283c32741600057b58fe121)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_382e82737c58c9bef429297a31f7b732.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_382e82737c58c9bef429297a31f7b732.setIcon(icon_c0a228e0202d18bc90eb0cf7c54aab4d);
+            
+    
+            var marker_5f81202e7130cc43b2cbf2f249fbc770 = L.marker(
+                [22.44506, 114.02279],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_4858a25117bb769ab06200ea0a0d75f2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_01bef3aef62f5ed74a09e3c6a4e59227 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8a9265bcc103bb189dad0b83de8d5279 = $(`<div id="html_8a9265bcc103bb189dad0b83de8d5279" style="width: 100.0%; height: 100.0%;">Yuen Long Annual Average AQHI: 4.065753424657534</div>`)[0];
+                popup_01bef3aef62f5ed74a09e3c6a4e59227.setContent(html_8a9265bcc103bb189dad0b83de8d5279);
+            
+        
+
+        marker_5f81202e7130cc43b2cbf2f249fbc770.bindPopup(popup_01bef3aef62f5ed74a09e3c6a4e59227)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_5f81202e7130cc43b2cbf2f249fbc770.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5f81202e7130cc43b2cbf2f249fbc770.setIcon(icon_4858a25117bb769ab06200ea0a0d75f2);
+            
+    
+            var marker_3153bbd64fa5f42e08ace9c612f4f76b = L.marker(
+                [22.39112, 113.97679],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_97d164a3487c92b68f0b3ddc585bafa0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fee24aac51d05acc0334c0a738f60df4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dca39520a00746f8e4b4a762cba535ea = $(`<div id="html_dca39520a00746f8e4b4a762cba535ea" style="width: 100.0%; height: 100.0%;">Tuen Mun Annual Average AQHI: 4.550684931506849</div>`)[0];
+                popup_fee24aac51d05acc0334c0a738f60df4.setContent(html_dca39520a00746f8e4b4a762cba535ea);
+            
+        
+
+        marker_3153bbd64fa5f42e08ace9c612f4f76b.bindPopup(popup_fee24aac51d05acc0334c0a738f60df4)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_3153bbd64fa5f42e08ace9c612f4f76b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3153bbd64fa5f42e08ace9c612f4f76b.setIcon(icon_97d164a3487c92b68f0b3ddc585bafa0);
+            
+    
+            var marker_675e7ac8e2f1cc26b60a8826efeee907 = L.marker(
+                [22.28887, 113.94355],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_9834a792370809c8f08bad936ae313c6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_093cbfc6d6af59233ed0bfc24d83412c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_430a390cb5801ed6bd4886160ce27f9b = $(`<div id="html_430a390cb5801ed6bd4886160ce27f9b" style="width: 100.0%; height: 100.0%;">Tung Chung Annual Average AQHI: 4.087671232876712</div>`)[0];
+                popup_093cbfc6d6af59233ed0bfc24d83412c.setContent(html_430a390cb5801ed6bd4886160ce27f9b);
+            
+        
+
+        marker_675e7ac8e2f1cc26b60a8826efeee907.bindPopup(popup_093cbfc6d6af59233ed0bfc24d83412c)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_675e7ac8e2f1cc26b60a8826efeee907.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_675e7ac8e2f1cc26b60a8826efeee907.setIcon(icon_9834a792370809c8f08bad936ae313c6);
+            
+    
+            var marker_a791d529bece584c81f30def08427727 = L.marker(
+                [22.4511, 114.16426],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_162541aaa080d8000cf8c321941aea8e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5464d49880c70f07483d4f5bf0bd1851 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f62850afd17fcf158124b060a17e2f2c = $(`<div id="html_f62850afd17fcf158124b060a17e2f2c" style="width: 100.0%; height: 100.0%;">Tai Po Annual Average AQHI: 4.235616438356164</div>`)[0];
+                popup_5464d49880c70f07483d4f5bf0bd1851.setContent(html_f62850afd17fcf158124b060a17e2f2c);
+            
+        
+
+        marker_a791d529bece584c81f30def08427727.bindPopup(popup_5464d49880c70f07483d4f5bf0bd1851)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_a791d529bece584c81f30def08427727.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a791d529bece584c81f30def08427727.setIcon(icon_162541aaa080d8000cf8c321941aea8e);
+            
+    
+            var marker_6f85b67339016f172bf391989849b42c = L.marker(
+                [22.37642, 114.18459],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_3d9af1639a706cf58c87dd6138ab3467 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_93aff696de116d14e0da254cda6363d8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bceee993e973e43b4ca5c90c489ce1a2 = $(`<div id="html_bceee993e973e43b4ca5c90c489ce1a2" style="width: 100.0%; height: 100.0%;">Sha Tin Annual Average AQHI: 4.1068493150684935</div>`)[0];
+                popup_93aff696de116d14e0da254cda6363d8.setContent(html_bceee993e973e43b4ca5c90c489ce1a2);
+            
+        
+
+        marker_6f85b67339016f172bf391989849b42c.bindPopup(popup_93aff696de116d14e0da254cda6363d8)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_6f85b67339016f172bf391989849b42c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6f85b67339016f172bf391989849b42c.setIcon(icon_3d9af1639a706cf58c87dd6138ab3467);
+            
+    
+            var marker_1643c349784f1e74eac8edca03f76e49 = L.marker(
+                [22.49695, 114.12844],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_17b00768c3bc8758c69f4ba70d6bc6dc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4879c555b1f55fe8296cbca6c6de4d7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_633c2f18299987f8394db307b67a7752 = $(`<div id="html_633c2f18299987f8394db307b67a7752" style="width: 100.0%; height: 100.0%;">North Annual Average AQHI: 4.249315068493151</div>`)[0];
+                popup_4879c555b1f55fe8296cbca6c6de4d7f.setContent(html_633c2f18299987f8394db307b67a7752);
+            
+        
+
+        marker_1643c349784f1e74eac8edca03f76e49.bindPopup(popup_4879c555b1f55fe8296cbca6c6de4d7f)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_1643c349784f1e74eac8edca03f76e49.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_1643c349784f1e74eac8edca03f76e49.setIcon(icon_17b00768c3bc8758c69f4ba70d6bc6dc);
+            
+    
+            var marker_26c6b839131c34c247bf7f79ad62e898 = L.marker(
+                [22.47129, 114.36072],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_4a3da4ed20796d7488351ed7d5c470b2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5aeb892d5b25a878cd2b22999d8009a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a7bed431ab06aa915c7757d6443fef7e = $(`<div id="html_a7bed431ab06aa915c7757d6443fef7e" style="width: 100.0%; height: 100.0%;">Tap Mun Annual Average AQHI: 4.2164383561643834</div>`)[0];
+                popup_5aeb892d5b25a878cd2b22999d8009a9.setContent(html_a7bed431ab06aa915c7757d6443fef7e);
+            
+        
+
+        marker_26c6b839131c34c247bf7f79ad62e898.bindPopup(popup_5aeb892d5b25a878cd2b22999d8009a9)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_26c6b839131c34c247bf7f79ad62e898.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_26c6b839131c34c247bf7f79ad62e898.setIcon(icon_4a3da4ed20796d7488351ed7d5c470b2);
+            
+    
+            var marker_39986e95fbb2ec6099957b417a616070 = L.marker(
+                [22.28014, 114.18508],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_86186acfb0cd924110e2638adb611137 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_374dfdad3427f891ddaf36b2f67169ce = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ab4b63b0ff3a12f37e8c277cca79a8ae = $(`<div id="html_ab4b63b0ff3a12f37e8c277cca79a8ae" style="width: 100.0%; height: 100.0%;">Causeway Bay Annual Average AQHI: 4.326027397260274</div>`)[0];
+                popup_374dfdad3427f891ddaf36b2f67169ce.setContent(html_ab4b63b0ff3a12f37e8c277cca79a8ae);
+            
+        
+
+        marker_39986e95fbb2ec6099957b417a616070.bindPopup(popup_374dfdad3427f891ddaf36b2f67169ce)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_39986e95fbb2ec6099957b417a616070.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_39986e95fbb2ec6099957b417a616070.setIcon(icon_86186acfb0cd924110e2638adb611137);
+            
+    
+            var marker_a1d17f05264de67813c3bf62ab95fa3d = L.marker(
+                [22.2818, 114.15812],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_5102bcfe3c36b91e489e9ea30ae0e8fb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bc3100c3a88e07a486c05d5d07879799 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_baab6b83d090616e0ada945037e35198 = $(`<div id="html_baab6b83d090616e0ada945037e35198" style="width: 100.0%; height: 100.0%;">Central Annual Average AQHI: 4.241095890410959</div>`)[0];
+                popup_bc3100c3a88e07a486c05d5d07879799.setContent(html_baab6b83d090616e0ada945037e35198);
+            
+        
+
+        marker_a1d17f05264de67813c3bf62ab95fa3d.bindPopup(popup_bc3100c3a88e07a486c05d5d07879799)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_a1d17f05264de67813c3bf62ab95fa3d.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_a1d17f05264de67813c3bf62ab95fa3d.setIcon(icon_5102bcfe3c36b91e489e9ea30ae0e8fb);
+            
+    
+            var marker_48cf8b39de52e2ab4b27d71c3dda786e = L.marker(
+                [22.32261, 114.16826],
+                {
+}
+            ).addTo(map_dde1590a7cce1281b6a6b4797b864ac6);
+        
+    
+            var icon_f0c35914d4b474785df3903547fc64e7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "info-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8b4cfa8ed7dac3f78119e7d442c31536 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_53adbfaf8f12b9077d5b98421810ae4c = $(`<div id="html_53adbfaf8f12b9077d5b98421810ae4c" style="width: 100.0%; height: 100.0%;">Mong Kok Annual Average AQHI: 4.361643835616438</div>`)[0];
+                popup_8b4cfa8ed7dac3f78119e7d442c31536.setContent(html_53adbfaf8f12b9077d5b98421810ae4c);
+            
+        
+
+        marker_48cf8b39de52e2ab4b27d71c3dda786e.bindPopup(popup_8b4cfa8ed7dac3f78119e7d442c31536)
+        ;
+
+        
+    
+    
+                {
+                    const element = marker_48cf8b39de52e2ab4b27d71c3dda786e.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_48cf8b39de52e2ab4b27d71c3dda786e.setIcon(icon_f0c35914d4b474785df3903547fc64e7);
+            
+</script>
+</html>

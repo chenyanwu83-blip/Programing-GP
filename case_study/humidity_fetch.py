@@ -78,8 +78,10 @@ def main():
         raise ValueError(f"unexpected full-year shape {year.shape}")
 
     # monthly means (long format: name, month, mean_day_max_rh)
+    # NB: read each district's own column from `year` -- a stale loop variable
+    # here once made all 18 districts share the last district's monthly values.
     monthly = pd.DataFrame(
-        [(name, month, s[s.index.month == month].mean())
+        [(name, month, year.loc[year.index.month == month, name].mean())
          for name in year.columns for month in range(1, 13)],
         columns=["name", "month", "mean_day_max_rh"],
     )
